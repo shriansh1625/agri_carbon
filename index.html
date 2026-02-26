@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agri-Carbon Nexus — India's Circular Carbon Economy Platform</title>
+  <meta name="description" content="Turning farmers into climate partners by converting crop waste into carbon credits, clean air, and soil wealth." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d' },
+            accent:  { 50:'#fefce8',100:'#fef9c3',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#eab308',600:'#ca8a04',700:'#a16207',800:'#854d0e',900:'#713f12' },
+          },
+          fontFamily: { display: ['Space Grotesk','Inter','system-ui','sans-serif'], body: ['Inter','system-ui','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+        }
+      }
+    }
+  </script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <!-- GSAP + Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Typed.js -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#050a08] text-white font-body antialiased overflow-x-hidden">
+
+  <!-- ═══ LOADER ═══ -->
+  <div id="loader">
+    <div class="loader-ring">
+      <div class="loader-ring-inner"></div>
+    </div>
+    <div class="loader-text">
+      <span class="loader-brand">🌾 Agri-Carbon Nexus</span>
+      <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+      <span class="loader-sub">Initializing Climate Intelligence…</span>
+    </div>
+  </div>
+
+  <!-- ═══ CURSOR FOLLOWER ═══ -->
+  <div id="cursor-dot" class="cursor-follower"></div>
+  <div id="cursor-ring" class="cursor-ring"></div>
+
+  <!-- ═══ SCROLL PROGRESS BAR ═══ -->
+  <div id="scroll-progress" class="scroll-progress-bar"></div>
+
+  <!-- ═══ BACK TO TOP ═══ -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M10 4L4 10M10 4L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- ═══ PARTICLE RAIN (ambient) ═══ -->
+  <div id="particle-rain" class="particle-rain"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- NAVBAR                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-[100] transition-all duration-500">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="nav-logo w-11 h-11 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white text-lg shadow-lg shadow-primary-500/20 group-hover:shadow-primary-500/40 transition-all">🌾</div>
+        <div class="flex flex-col">
+          <span class="text-lg font-bold font-display bg-gradient-to-r from-primary-300 to-accent-400 bg-clip-text text-transparent leading-tight">Agri-Carbon Nexus</span>
+          <span class="text-[9px] uppercase tracking-[0.2em] text-white/30">Circular Carbon Economy</span>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="#problem" class="nav-pill">Crisis</a>
+        <a href="#solution" class="nav-pill">Solution</a>
+        <a href="#how-it-works" class="nav-pill">Pipeline</a>
+        <a href="#ai-engine" class="nav-pill">AI Engine</a>
+        <a href="#architecture" class="nav-pill">Architecture</a>
+        <a href="#blockchain" class="nav-pill">Blockchain</a>
+        <a href="#impact" class="nav-pill">Impact</a>
+        <a href="#contact" class="ml-2 magnetic-btn px-5 py-2.5 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 text-white text-sm font-semibold hover:shadow-xl hover:shadow-primary-500/30 transition-all">Get Involved →</a>
+      </div>
+      <button id="mobile-menu-btn" class="lg:hidden relative w-10 h-10 flex items-center justify-center">
+        <div class="hamburger"><span></span><span></span><span></span></div>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#050a08]/95 backdrop-blur-2xl border-t border-white/5 px-6 py-6 space-y-1">
+      <a href="#problem" class="mobile-link">Crisis</a>
+      <a href="#solution" class="mobile-link">Solution</a>
+      <a href="#how-it-works" class="mobile-link">Pipeline</a>
+      <a href="#ai-engine" class="mobile-link">AI Engine</a>
+      <a href="#architecture" class="mobile-link">Architecture</a>
+      <a href="#blockchain" class="mobile-link">Blockchain</a>
+      <a href="#impact" class="mobile-link">Impact</a>
+      <a href="#contact" class="mobile-link text-primary-400 font-semibold">Get Involved</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HERO                                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- 3D Canvas Background -->
+    <canvas id="hero-canvas" class="absolute inset-0 z-0"></canvas>
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 z-[1] hero-gradient"></div>
+    <!-- Grid Pattern -->
+    <div class="absolute inset-0 z-[1] grid-pattern opacity-[0.03]"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
+      <!-- Badge -->
+      <div class="hero-badge inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm mb-10">
+        <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary-400"></span></span>
+        <span class="text-sm text-white/60 font-medium">India's First AI + Blockchain Carbon Platform for Agriculture</span>
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="hero-title text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-black font-display leading-[0.92] tracking-tight mb-8">
+        <span class="block text-white/90">Turning</span>
+        <span class="block mt-2">
+          <span class="hero-gradient-text bg-gradient-to-r from-primary-300 via-emerald-400 to-accent-400 bg-clip-text text-transparent bg-[length:200%_auto]">Crop Waste</span>
+        </span>
+        <span class="block text-white/90 mt-2">Into Climate</span>
+        <span class="block mt-2">
+          <span class="hero-gradient-text-2 bg-gradient-to-r from-accent-300 via-amber-400 to-primary-400 bg-clip-text text-transparent bg-[length:200%_auto]">Value</span>
+        </span>
+      </h1>
+
+      <!-- Typed Subtitle -->
+      <div class="h-8 mb-10">
+        <span class="text-lg md:text-xl text-white/40 font-light"><span id="typed-output"></span></span>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="hero-stats flex flex-wrap items-center justify-center gap-6 md:gap-10 mb-14">
+        <div class="stat-chip">
+          <span class="text-2xl font-black text-primary-400 font-display">149M</span>
+          <span class="text-[10px] text-white/30 uppercase tracking-wider">Tonnes CO₂/yr burned</span>
+        </div>
+        <div class="w-px h-10 bg-white/10 hidden md:block"></div>
+        <div class="stat-chip">
+          <span class="text-2xl font-black text-red-400 font-display">999+</span>
+          <span class="text-[10px] text-white/30 uppercase tracking-wider">Peak AQI Delhi</span>
+        </div>
+        <div class="w-px h-10 bg-white/10 hidden md:block"></div>
+        <div class="stat-chip">
+          <span class="text-2xl font-black text-accent-400 font-display">₹0</span>
+          <span class="text-[10px] text-white/30 uppercase tracking-wider">Farmer Incentive Today</span>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero-cta flex flex-wrap items-center justify-center gap-4">
+        <a href="#solution" class="magnetic-btn group relative px-8 py-4 rounded-2xl bg-gradient-to-r from-primary-500 to-primary-600 text-white font-bold text-lg overflow-hidden shadow-2xl shadow-primary-500/20 hover:shadow-primary-500/40 transition-all">
+          <span class="relative z-10 flex items-center gap-2">Explore Platform <span class="group-hover:translate-x-1 transition-transform">→</span></span>
+          <div class="absolute inset-0 bg-gradient-to-r from-primary-400 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </a>
+        <a href="#how-it-works" class="magnetic-btn px-8 py-4 rounded-2xl border border-white/10 text-white/70 font-bold text-lg hover:bg-white/[0.04] hover:border-white/20 hover:text-white transition-all">
+          Watch Pipeline ▶
+        </a>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-cue">
+        <div class="mouse-scroll">
+          <div class="mouse">
+            <div class="wheel"></div>
+          </div>
+        </div>
+        <span class="text-[10px] text-white/20 uppercase tracking-[0.3em] mt-3 block">Scroll to explore</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WAVE DIVIDER ═══ -->
+  <div class="wave-divider wave-red"></div>
+
+  <!-- ═══ STATS MARQUEE TICKER ═══ -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="text-red-400 font-bold">149M</span> tonnes CO₂ burned annually</span>
+      <span class="marquee-sep">•</span>
+      <span class="marquee-item"><span class="text-amber-400 font-bold">92M</span> tonnes crop residue</span>
+      <span class="marquee-sep">•</span>
+      <span class="marquee-item"><span class="text-primary-400 font-bold">600M+</span> people affected</span>
+      <span class="marquee-sep">•</span>
+      <span class="marquee-item"><span class="text-blue-400 font-bold">999+</span> AQI in Delhi NCR</span>
+      <span class="marquee-sep">•</span>
+      <span class="marquee-item"><span class="text-purple-400 font-bold">ERC-1155</span> Carbon Credit Tokens</span>
+      <span class="marquee-sep">•</span>
+      <span class="marquee-item"><span class="text-cyan-400 font-bold">94%</span> AI Classification Accuracy</span>
+      <span class="marquee-sep">•</span>
+      <span class="marquee-item"><span class="text-accent-400 font-bold">₹200</span>/quintal Farmer Income</span>
+      <span class="marquee-sep">•</span>
+      <span class="marquee-item"><span class="text-green-400 font-bold">USSD</span> + IVR + Kiosk Access</span>
+      <span class="marquee-sep">•</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PROBLEM — THE CRISIS                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="problem" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0d0505] via-[#120808] to-[#050a08]"></div>
+    <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-red-500/[0.03] blur-[180px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20">
+        <div class="section-label red" data-aos="fade-up">
+          <span class="label-dot bg-red-500"></span> THE CRISIS
+        </div>
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          India's <span class="text-red-400">Triple Threat</span>
+        </h2>
+        <p class="max-w-3xl mx-auto text-white/40 text-lg leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+          Every post-harvest season, <span class="text-red-300/80 font-semibold">~92 million tonnes</span> of crop residue are burned across Punjab, Haryana &amp; Western UP. The consequences cascade across health, economy &amp; ecology.
+        </p>
+      </div>
+
+      <!-- Crisis Counter Banner -->
+      <div class="crisis-banner grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 max-w-5xl mx-auto" data-aos="fade-up" data-aos-delay="250">
+        <div class="crisis-stat p-5 rounded-2xl bg-red-500/[0.06] border border-red-500/10">
+          <div class="text-3xl font-black text-red-400 font-mono counter-up" data-target="92">0</div>
+          <div class="text-[10px] text-red-300/50 uppercase tracking-wider mt-1">Million Tonnes Burned/yr</div>
+        </div>
+        <div class="crisis-stat p-5 rounded-2xl bg-orange-500/[0.06] border border-orange-500/10">
+          <div class="text-3xl font-black text-orange-400 font-mono counter-up" data-target="600">0</div>
+          <div class="text-[10px] text-orange-300/50 uppercase tracking-wider mt-1">Million People Affected</div>
+        </div>
+        <div class="crisis-stat p-5 rounded-2xl bg-amber-500/[0.06] border border-amber-500/10">
+          <div class="text-3xl font-black text-amber-400 font-mono">₹<span class="counter-up" data-target="3000">0</span></div>
+          <div class="text-[10px] text-amber-300/50 uppercase tracking-wider mt-1">Per Acre Clearing Cost</div>
+        </div>
+        <div class="crisis-stat p-5 rounded-2xl bg-yellow-500/[0.06] border border-yellow-500/10">
+          <div class="text-3xl font-black text-yellow-400 font-mono"><span class="counter-up" data-target="50">0</span>%</div>
+          <div class="text-[10px] text-yellow-300/50 uppercase tracking-wider mt-1">Soil Carbon Lost</div>
+        </div>
+      </div>
+
+      <!-- 3 Problem Cards -->
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="tilt-card group" data-aos="fade-up" data-aos-delay="100">
+          <div class="tilt-card-inner p-8 rounded-3xl bg-gradient-to-br from-red-950/50 to-red-950/10 border border-red-500/[0.08] relative overflow-hidden">
+            <div class="card-glow red"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">🔥</div>
+              <h3 class="text-2xl font-bold font-display text-red-300 mb-4">Air Pollution Crisis</h3>
+              <p class="text-white/40 leading-relaxed mb-6">Stubble burning releases <strong class="text-red-200/80">149.24 million tonnes of CO₂</strong>, 0.23M tonnes PM₂.₅, and significant methane annually. Delhi-NCR AQI routinely crosses <span class="text-red-300">999+ (hazardous)</span> during Oct–Nov.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag red">CO₂ Emissions</span>
+                <span class="tag red">PM₂.₅</span>
+                <span class="tag red">Methane</span>
+                <span class="tag red">NCR Smog</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-card group" data-aos="fade-up" data-aos-delay="250">
+          <div class="tilt-card-inner p-8 rounded-3xl bg-gradient-to-br from-amber-950/50 to-amber-950/10 border border-amber-500/[0.08] relative overflow-hidden">
+            <div class="card-glow amber"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">💸</div>
+              <h3 class="text-2xl font-bold font-display text-amber-300 mb-4">Farmer Income Crisis</h3>
+              <p class="text-white/40 leading-relaxed mb-6">Manual stubble clearing costs <strong class="text-amber-200/80">₹3,000–5,000 per acre</strong> — more than most farmers can afford. They burn because there's <span class="text-amber-300">zero financial incentive</span> not to. The system punishes instead of rewarding.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag amber">₹0 Incentive</span>
+                <span class="tag amber">High Clearing Cost</span>
+                <span class="tag amber">No Alternatives</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-card group" data-aos="fade-up" data-aos-delay="400">
+          <div class="tilt-card-inner p-8 rounded-3xl bg-gradient-to-br from-orange-950/50 to-orange-950/10 border border-orange-500/[0.08] relative overflow-hidden">
+            <div class="card-glow orange"></div>
+            <div class="relative z-10">
+              <div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">🌱</div>
+              <h3 class="text-2xl font-bold font-display text-orange-300 mb-4">Soil Degradation</h3>
+              <p class="text-white/40 leading-relaxed mb-6">Burning destroys organic carbon, kills beneficial microbes, and degrades soil structure. India has lost <strong class="text-orange-200/80">~50% soil organic carbon</strong> in intensively farmed areas. Each burn cycle accelerates degradation.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag orange">Organic Carbon Loss</span>
+                <span class="tag orange">Microbe Death</span>
+                <span class="tag orange">Yield Decline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Before / After Visual -->
+      <div class="mt-20 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="text-center text-lg font-semibold text-white/30 mb-8 uppercase tracking-wider font-display">The Transformation We Enable</h3>
+        <div class="grid md:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-white/[0.06]">
+          <div class="p-8 md:p-10 bg-gradient-to-br from-red-950/30 to-red-950/5 relative">
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-semibold">BEFORE</div>
+            <div class="mt-8 space-y-4">
+              <div class="flex items-center gap-3 text-red-300/70"><span class="text-lg">🔥</span> Stubble burned in open fields</div>
+              <div class="flex items-center gap-3 text-red-300/70"><span class="text-lg">😷</span> 999+ AQI, respiratory disease spike</div>
+              <div class="flex items-center gap-3 text-red-300/70"><span class="text-lg">💰</span> ₹0 income from crop waste</div>
+              <div class="flex items-center gap-3 text-red-300/70"><span class="text-lg">📉</span> Soil fertility declining yearly</div>
+              <div class="flex items-center gap-3 text-red-300/70"><span class="text-lg">❌</span> No carbon credit infrastructure</div>
+              <div class="flex items-center gap-3 text-red-300/70"><span class="text-lg">🚫</span> Penalties without alternatives</div>
+            </div>
+          </div>
+          <div class="p-8 md:p-10 bg-gradient-to-br from-primary-950/30 to-primary-950/5 relative border-l border-white/[0.06]">
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-primary-500/10 text-primary-400 text-xs font-semibold">AFTER (WITH ACN)</div>
+            <div class="mt-8 space-y-4">
+              <div class="flex items-center gap-3 text-primary-300/70"><span class="text-lg">🌾</span> Stubble collected & processed</div>
+              <div class="flex items-center gap-3 text-primary-300/70"><span class="text-lg">🌤️</span> 30%+ AQI improvement targeted</div>
+              <div class="flex items-center gap-3 text-primary-300/70"><span class="text-lg">💵</span> ₹150–200/quintal cash + dividends</div>
+              <div class="flex items-center gap-3 text-primary-300/70"><span class="text-lg">📈</span> Soil carbon restored via biochar</div>
+              <div class="flex items-center gap-3 text-primary-300/70"><span class="text-lg">🔗</span> CCTS-ready blockchain credits</div>
+              <div class="flex items-center gap-3 text-primary-300/70"><span class="text-lg">🏆</span> Rewards for sustainability</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-divider wave-green"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SOLUTION                                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="solution" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#071a0f] to-[#050a08]"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-primary-500/[0.03] blur-[200px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20">
+        <div class="section-label green" data-aos="fade-up">
+          <span class="label-dot bg-primary-500"></span> THE SOLUTION
+        </div>
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          Flip the <span class="bg-gradient-to-r from-primary-300 to-accent-400 bg-clip-text text-transparent">Incentive Model</span>
+        </h2>
+        <p class="max-w-3xl mx-auto text-white/40 text-lg leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+          Instead of penalizing farmers, we create <strong class="text-primary-300">direct financial rewards</strong> for sustainable practices through AI-verified carbon credits, an "Uber-for-Stubble" logistics network, and a circular bio-economy.
+        </p>
+      </div>
+
+      <!-- 6 Solution Cards - Bento Grid -->
+      <div class="bento-grid max-w-6xl mx-auto">
+        <div class="bento-item bento-lg tilt-card group" data-aos="fade-up" data-aos-delay="100">
+          <div class="tilt-card-inner bento-inner bg-gradient-to-br from-primary-900/20 to-primary-900/5">
+            <div class="card-glow green"></div>
+            <div class="relative z-10 h-full flex flex-col">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-primary-500/10 flex items-center justify-center text-2xl">🛰️</div>
+                <div>
+                  <h3 class="text-xl font-bold font-display text-white">AI Satellite Verification</h3>
+                  <span class="text-xs text-primary-400/60">No Physical Inspectors</span>
+                </div>
+              </div>
+              <p class="text-white/40 text-sm leading-relaxed mb-4 flex-1">CNN models analyze Sentinel-2 multispectral satellite imagery (NDVI + thermal bands) to classify every parcel at national scale: <span class="text-red-400">Burned</span>, <span class="text-yellow-400">Cleared</span>, or <span class="text-green-400">Mulched</span>. IPCC factors convert to avoided emissions.</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="micro-tag">CNN</span><span class="micro-tag">Sentinel-2</span><span class="micro-tag">NDVI</span><span class="micro-tag">Thermal</span><span class="micro-tag">IPCC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item bento-sm tilt-card group" data-aos="fade-up" data-aos-delay="200">
+          <div class="tilt-card-inner bento-inner bg-gradient-to-br from-accent-900/20 to-accent-900/5">
+            <div class="card-glow amber"></div>
+            <div class="relative z-10 h-full flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-accent-500/10 flex items-center justify-center text-2xl mb-3">💰</div>
+              <h3 class="text-lg font-bold font-display text-white mb-2">Direct Farmer Income</h3>
+              <p class="text-white/40 text-sm leading-relaxed flex-1">₹150–200/quintal cash via UPI/DBT + carbon dividend share when credits sell. Waste → Wealth.</p>
+              <div class="mt-3 text-3xl font-black text-accent-400 font-mono">₹200<span class="text-sm text-accent-400/40">/quintal</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item bento-sm tilt-card group" data-aos="fade-up" data-aos-delay="300">
+          <div class="tilt-card-inner bento-inner bg-gradient-to-br from-blue-900/20 to-blue-900/5">
+            <div class="card-glow blue"></div>
+            <div class="relative z-10 h-full flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-2xl mb-3">🏛️</div>
+              <h3 class="text-lg font-bold font-display text-white mb-2">CCTS-Ready MRV</h3>
+              <p class="text-white/40 text-sm leading-relaxed flex-1">Blockchain audit trail for India's Carbon Credit Trading Scheme. Tamper-proof, transparent, regulator-friendly.</p>
+              <div class="flex gap-1.5 mt-3"><span class="micro-tag">Polygon</span><span class="micro-tag">Smart Contracts</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item bento-sm tilt-card group" data-aos="fade-up" data-aos-delay="350">
+          <div class="tilt-card-inner bento-inner bg-gradient-to-br from-emerald-900/20 to-emerald-900/5">
+            <div class="card-glow green"></div>
+            <div class="relative z-10 h-full flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-2xl mb-3">🌍</div>
+              <h3 class="text-lg font-bold font-display text-white mb-2">Soil Carbon Restoration</h3>
+              <p class="text-white/40 text-sm leading-relaxed flex-1">Vermicompost &amp; biochar from crop residue locks carbon back into soil — double carbon credits.</p>
+              <div class="flex gap-1.5 mt-3"><span class="micro-tag">Biochar</span><span class="micro-tag">Vermicompost</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item bento-sm tilt-card group" data-aos="fade-up" data-aos-delay="400">
+          <div class="tilt-card-inner bento-inner bg-gradient-to-br from-cyan-900/20 to-cyan-900/5">
+            <div class="card-glow cyan"></div>
+            <div class="relative z-10 h-full flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-2xl mb-3">📊</div>
+              <h3 class="text-lg font-bold font-display text-white mb-2">Climate Intelligence</h3>
+              <p class="text-white/40 text-sm leading-relaxed flex-1">Real-time district-level dashboards for Net Zero 2070, NCAP, PM-PRANAM policy tracking.</p>
+              <div class="flex gap-1.5 mt-3"><span class="micro-tag">Heatmaps</span><span class="micro-tag">PostGIS</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item bento-sm tilt-card group" data-aos="fade-up" data-aos-delay="450">
+          <div class="tilt-card-inner bento-inner bg-gradient-to-br from-purple-900/20 to-purple-900/5">
+            <div class="card-glow purple"></div>
+            <div class="relative z-10 h-full flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-2xl mb-3">📱</div>
+              <h3 class="text-lg font-bold font-display text-white mb-2">Any Phone, Any Network</h3>
+              <p class="text-white/40 text-sm leading-relaxed flex-1">Smartphone (Flutter offline-first), Feature phone (USSD *123# / IVR), Village Kiosks. No farmer left behind.</p>
+              <div class="flex gap-1.5 mt-3"><span class="micro-tag">USSD</span><span class="micro-tag">IVR</span><span class="micro-tag">Flutter</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FARMER ACCESS — USSD/IVR MOCKUP            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="farmer-access" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#0a0a14] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="section-label purple" data-aos="fade-right">
+            <span class="label-dot bg-purple-500"></span> INCLUSIVE ACCESS
+          </div>
+          <h2 class="text-4xl md:text-5xl font-black font-display mb-6" data-aos="fade-right" data-aos-delay="100">
+            Works on <span class="bg-gradient-to-r from-purple-300 to-blue-400 bg-clip-text text-transparent">Every Phone</span>
+          </h2>
+          <p class="text-white/40 text-lg leading-relaxed mb-10" data-aos="fade-right" data-aos-delay="200">
+            80% of Indian farmers use feature phones. Our platform reaches them through <strong class="text-purple-300">USSD menus</strong> (*123#), <strong class="text-purple-300">IVR voice calls</strong> in local languages, and <strong class="text-purple-300">village kiosks</strong> at panchayat offices.
+          </p>
+
+          <div class="space-y-4" data-aos="fade-right" data-aos-delay="300">
+            <div class="access-card p-5 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center text-xl shrink-0">📱</div>
+              <div>
+                <div class="font-semibold text-blue-300 mb-1">Smartphone App (Flutter)</div>
+                <div class="text-white/35 text-sm">GPS pin-drop registration • Offline data capture • Payment tracking • Auto-sync when network returns</div>
+              </div>
+            </div>
+            <div class="access-card p-5 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-purple-500/10 flex items-center justify-center text-xl shrink-0">📞</div>
+              <div>
+                <div class="font-semibold text-purple-300 mb-1">Feature Phone (USSD + IVR)</div>
+                <div class="text-white/35 text-sm">Dial *123# → Register land → Request pickup → Check earnings. IVR in Hindi/Punjabi/Haryanvi.</div>
+              </div>
+            </div>
+            <div class="access-card p-5 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-green-500/10 flex items-center justify-center text-xl shrink-0">🏪</div>
+              <div>
+                <div class="font-semibold text-green-300 mb-1">Village Kiosks / CSCs</div>
+                <div class="text-white/35 text-sm">Panchayat or FPO offices with operator-assisted onboarding. Biometric verification + Aadhaar link.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone Mockup -->
+        <div class="flex justify-center" data-aos="fade-left" data-aos-delay="200">
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="ussd-screen" id="ussd-demo">
+                <div class="ussd-header">USSD Service</div>
+                <div class="ussd-content" id="ussd-content">
+                  <div class="ussd-title">🌾 Agri-Carbon Nexus</div>
+                  <div class="ussd-menu">
+                    <div>1. Register Land</div>
+                    <div>2. Request Stubble Pickup</div>
+                    <div>3. Check Earnings</div>
+                    <div>4. Carbon Credit Status</div>
+                    <div>5. Help (IVR Callback)</div>
+                  </div>
+                  <div class="ussd-input">
+                    <span class="ussd-prompt">Enter choice: </span>
+                    <span class="ussd-cursor">|</span>
+                  </div>
+                </div>
+                <div class="ussd-dial">*123#</div>
+              </div>
+            </div>
+            <div class="phone-button"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- HOW IT WORKS PIPELINE                       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="how-it-works" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#070d17] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20">
+        <div class="section-label blue" data-aos="fade-up">
+          <span class="label-dot bg-blue-500"></span> THE PIPELINE
+        </div>
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          Field to <span class="bg-gradient-to-r from-blue-300 to-primary-400 bg-clip-text text-transparent">Carbon Credit</span>
+        </h2>
+        <p class="max-w-2xl mx-auto text-white/40 text-lg" data-aos="fade-up" data-aos-delay="200">
+          5 fully automated, fully transparent steps. No middlemen. No manual inspection.
+        </p>
+      </div>
+
+      <div class="pipeline-container max-w-5xl mx-auto">
+        <!-- Animated line -->
+        <div class="pipeline-track">
+          <div class="pipeline-fill" id="pipeline-fill"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="pipeline-step" data-aos="fade-up" data-step="1">
+          <div class="step-node node-green">
+            <span class="step-number">01</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-icon">👨‍🌾</div>
+            <h3 class="text-xl font-bold font-display mb-2">Farmer Registration</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Register via smartphone (GPS pin-drop), USSD (*123#), IVR call, or village kiosk. Land parcel mapped as GeoJSON polygon in PostGIS.</p>
+            <div class="step-detail mt-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] font-mono text-xs text-primary-300/60">
+              POST /api/v1/farmer/register<br>
+              → parcel_id: "PB-LDH-2024-0847"<br>
+              → geojson: { type: "Polygon", coordinates: [...] }
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="pipeline-step" data-aos="fade-up" data-step="2">
+          <div class="step-node node-blue">
+            <span class="step-number">02</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-icon">🛰️</div>
+            <h3 class="text-xl font-bold font-display mb-2">AI Satellite Verification</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Sentinel-2 imagery analyzed by CNN. Classifies: <span class="text-red-400">Burned</span> / <span class="text-yellow-400">Cleared</span> / <span class="text-green-400">Mulched</span>. Biomass estimated → IPCC conversion to CO₂ avoided.</p>
+            <div class="step-detail mt-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] font-mono text-xs text-blue-300/60">
+              CNN Output: { class: "MULCHED", confidence: 0.94 }<br>
+              → co2_avoided: 2.4t, pm25_avoided: 18.6kg
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="pipeline-step" data-aos="fade-up" data-step="3">
+          <div class="step-node node-amber">
+            <span class="step-number">03</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-icon">🚜</div>
+            <h3 class="text-xl font-bold font-display mb-2">"Uber-for-Stubble" Pickup</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Farmer requests pickup. Fleet routing clusters nearby farms. Local tractor/truck owners collect. Portable IoT weighbridge logs biomass at source.</p>
+            <div class="step-detail mt-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] font-mono text-xs text-amber-300/60">
+              Cluster: 8 farms within 5km radius<br>
+              → Fleet: TRK-PB-042 dispatched<br>
+              → Weighbridge: 24.6 quintals logged
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="pipeline-step" data-aos="fade-up" data-step="4">
+          <div class="step-node node-purple">
+            <span class="step-number">04</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-icon">🔗</div>
+            <h3 class="text-xl font-bold font-display mb-2">Blockchain Credit Minting</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Smart contract on Polygon mints carbon credits as ERC-1155 tokens. Each embeds: parcel ID, CO₂ saved, collection ref, timestamp, verification hash.</p>
+            <div class="step-detail mt-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] font-mono text-xs text-purple-300/60">
+              CarbonCredit.mint(parcelId, co2Tonnes)<br>
+              → Token #8432 minted on Polygon<br>
+              → tx: 0x7f3a...c91d
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="pipeline-step" data-aos="fade-up" data-step="5">
+          <div class="step-node node-emerald">
+            <span class="step-number">05</span>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-icon">💚</div>
+            <h3 class="text-xl font-bold font-display mb-2">Payment + Circular Economy</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Instant cash ₹150–200/quintal via UPI/DBT. Carbon dividend when credits sell. Stubble → vermicompost/biochar → soil → sequestration credits. Double-dip!</p>
+            <div class="step-detail mt-3 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] font-mono text-xs text-green-300/60">
+              UPI Transfer: ₹4,920 to farmer@upi<br>
+              → Carbon Dividend: pending (credit sold)<br>
+              → Sequestration Credit: +0.8t locked
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- AI ENGINE DEEP DIVE                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="ai-engine" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#050a14] to-[#050a08]"></div>
+    <div class="absolute top-1/4 left-0 w-[600px] h-[600px] rounded-full bg-cyan-500/[0.03] blur-[180px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="section-label cyan" data-aos="fade-right">
+            <span class="label-dot bg-cyan-500"></span> AI ENGINE
+          </div>
+          <h2 class="text-4xl md:text-5xl font-black font-display mb-6" data-aos="fade-right" data-aos-delay="100">
+            Satellite-Powered <span class="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">Verification</span>
+          </h2>
+          <p class="text-white/40 text-lg leading-relaxed mb-8" data-aos="fade-right" data-aos-delay="200">
+            Zero physical inspectors. Zero corruption. Pure data-driven verification at <strong class="text-cyan-300">national scale</strong> using Sentinel-2 multispectral satellite imagery and deep learning.
+          </p>
+
+          <!-- AI Pipeline Steps -->
+          <div class="space-y-3" data-aos="fade-right" data-aos-delay="300">
+            <div class="ai-step p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-sm font-mono font-bold text-cyan-400">1</div>
+                <span class="font-semibold text-white/70 text-sm">Imagery Acquisition</span>
+              </div>
+              <p class="text-white/30 text-xs ml-11">Sentinel-2 multispectral bands (B2-B12) + thermal. 10m resolution. 5-day revisit cycle.</p>
+            </div>
+            <div class="ai-step p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-sm font-mono font-bold text-cyan-400">2</div>
+                <span class="font-semibold text-white/70 text-sm">Feature Extraction</span>
+              </div>
+              <p class="text-white/30 text-xs ml-11">NDVI (vegetation), NBR (burn ratio), SWIR (moisture). Time-series change detection.</p>
+            </div>
+            <div class="ai-step p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-sm font-mono font-bold text-cyan-400">3</div>
+                <span class="font-semibold text-white/70 text-sm">CNN Classification</span>
+              </div>
+              <p class="text-white/30 text-xs ml-11">ResNet-50 backbone. 3-class output: Burned / Cleared / Mulched. 94%+ accuracy.</p>
+            </div>
+            <div class="ai-step p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-sm font-mono font-bold text-cyan-400">4</div>
+                <span class="font-semibold text-white/70 text-sm">Emission Quantification</span>
+              </div>
+              <p class="text-white/30 text-xs ml-11">IPCC Tier 2 emission factors × biomass estimate = CO₂, PM₂.₅, CH₄ avoided.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Terminal Output -->
+        <div class="relative" data-aos="fade-left" data-aos-delay="200">
+          <div class="ai-terminal rounded-3xl overflow-hidden border border-white/[0.06] shadow-2xl shadow-cyan-500/5">
+            <div class="ai-terminal-bar flex items-center gap-2 px-5 py-3 bg-white/[0.03] border-b border-white/[0.05]">
+              <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+              <span class="ml-3 text-xs text-white/30 font-mono">ai-verification-engine — v2.4.1</span>
+              <span class="ml-auto flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span><span class="text-[10px] text-green-400/60">LIVE</span></span>
+            </div>
+            <div class="ai-terminal-body p-6 bg-[#0a0e12] font-mono text-sm leading-relaxed">
+              <div class="ai-line" style="--delay:0"><span class="text-cyan-400">$</span> <span class="text-white/50">acn verify --parcel PB-LDH-2024-0847</span></div>
+              <div class="ai-line" style="--delay:1"><span class="text-white/20">───────────────────────────────────────</span></div>
+              <div class="ai-line" style="--delay:2"><span class="text-white/30">📡 Fetching Sentinel-2 imagery...</span> <span class="text-green-400">✓</span></div>
+              <div class="ai-line" style="--delay:3"><span class="text-white/30">🧠 Running CNN classification...</span> <span class="text-green-400">✓</span></div>
+              <div class="ai-line" style="--delay:4"><span class="text-white/30">📊 Computing emission factors...</span> <span class="text-green-400">✓</span></div>
+              <div class="ai-line" style="--delay:5"><span class="text-white/20">───────────────────────────────────────</span></div>
+              <div class="ai-line" style="--delay:6">
+                <span class="text-white/40">Parcel: </span><span class="text-cyan-300">PB-LDH-2024-0847</span>
+              </div>
+              <div class="ai-line" style="--delay:7">
+                <span class="text-white/40">Class:  </span><span class="px-2 py-0.5 rounded bg-green-500/15 text-green-400 text-xs">✓ MULCHED</span>
+              </div>
+              <div class="ai-line" style="--delay:8">
+                <span class="text-white/40">Conf:   </span>
+                <span class="text-green-400">████████████████████░░</span> <span class="text-green-300">94.2%</span>
+              </div>
+              <div class="ai-line" style="--delay:9">
+                <span class="text-white/40">CO₂:    </span><span class="text-accent-300 font-bold">2.4 tonnes</span><span class="text-white/20"> avoided</span>
+              </div>
+              <div class="ai-line" style="--delay:10">
+                <span class="text-white/40">PM₂.₅:  </span><span class="text-blue-300">18.6 kg</span><span class="text-white/20"> avoided</span>
+              </div>
+              <div class="ai-line" style="--delay:11">
+                <span class="text-white/40">CH₄:    </span><span class="text-purple-300">0.12 tonnes</span><span class="text-white/20"> avoided</span>
+              </div>
+              <div class="ai-line" style="--delay:12"><span class="text-white/20">───────────────────────────────────────</span></div>
+              <div class="ai-line" style="--delay:13">
+                <span class="text-primary-400 font-bold">→ CREDIT ELIGIBLE</span>
+                <span class="text-white/20"> | Token mint queued</span>
+              </div>
+              <div class="ai-line" style="--delay:14"><span class="text-cyan-400">$</span> <span class="ai-cursor">▋</span></div>
+            </div>
+          </div>
+          <div class="absolute -top-6 -right-6 text-5xl animate-float opacity-20 pointer-events-none">🛰️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SYSTEM ARCHITECTURE                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="architecture" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#0a0518] to-[#050a08]"></div>
+    <div class="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full bg-purple-500/[0.03] blur-[150px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20">
+        <div class="section-label purple" data-aos="fade-up">
+          <span class="label-dot bg-purple-500"></span> ARCHITECTURE
+        </div>
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          System <span class="bg-gradient-to-r from-purple-300 to-blue-400 bg-clip-text text-transparent">Architecture</span>
+        </h2>
+        <p class="max-w-2xl mx-auto text-white/40 text-lg" data-aos="fade-up" data-aos-delay="200">
+          Enterprise-grade microservices designed for national scale. Hackathon-speed prototyping meets production reliability.
+        </p>
+      </div>
+
+      <!-- Architecture Diagram -->
+      <div class="arch-diagram max-w-5xl mx-auto space-y-4">
+        <!-- Layer 1: User Channels -->
+        <div class="arch-layer p-5 rounded-3xl bg-white/[0.02] border border-blue-500/10" data-aos="fade-up">
+          <h4 class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span> User Channels — Inclusive Multi-Access
+          </h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <div class="arch-chip"><span class="text-xl">📱</span><div class="arch-chip-text">Smartphone<span>Flutter / Offline</span></div></div>
+            <div class="arch-chip"><span class="text-xl">📞</span><div class="arch-chip-text">Feature Phone<span>USSD + IVR</span></div></div>
+            <div class="arch-chip"><span class="text-xl">🏪</span><div class="arch-chip-text">Village Kiosks<span>CSC / FPO</span></div></div>
+            <div class="arch-chip"><span class="text-xl">🏛️</span><div class="arch-chip-text">Govt Dashboard<span>Next.js</span></div></div>
+            <div class="arch-chip"><span class="text-xl">🏭</span><div class="arch-chip-text">Corp Buyers<span>Web Portal</span></div></div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="flex justify-center" data-aos="fade-up" data-aos-delay="50">
+          <div class="arch-connector">
+            <div class="arch-connector-line"></div>
+            <div class="arch-connector-label">⚡ API Gateway (FastAPI)</div>
+            <div class="arch-connector-line"></div>
+          </div>
+        </div>
+
+        <!-- Layer 2: Core Services -->
+        <div class="grid md:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="arch-service p-5 rounded-2xl bg-white/[0.02] border border-purple-500/10">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-lg">🧠</div>
+              <div>
+                <div class="text-sm font-bold text-purple-300">AI Verification Engine</div>
+                <div class="text-[10px] text-white/25">CNN + Satellite Imagery</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <span class="arch-tag purple">PyTorch</span>
+              <span class="arch-tag purple">TensorFlow</span>
+              <span class="arch-tag purple">Sentinel Hub</span>
+              <span class="arch-tag purple">Earth Engine</span>
+            </div>
+          </div>
+          <div class="arch-service p-5 rounded-2xl bg-white/[0.02] border border-accent-500/10">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-accent-500/10 flex items-center justify-center text-lg">🚜</div>
+              <div>
+                <div class="text-sm font-bold text-accent-300">Logistics Engine</div>
+                <div class="text-[10px] text-white/25">Fleet + IoT Weighbridge</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <span class="arch-tag amber">Route Optimization</span>
+              <span class="arch-tag amber">Farm Clustering</span>
+              <span class="arch-tag amber">IoT Sensors</span>
+            </div>
+          </div>
+          <div class="arch-service p-5 rounded-2xl bg-white/[0.02] border border-blue-500/10">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-lg">🔗</div>
+              <div>
+                <div class="text-sm font-bold text-blue-300">Blockchain MRV</div>
+                <div class="text-[10px] text-white/25">Polygon / Hyperledger</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <span class="arch-tag blue">Solidity</span>
+              <span class="arch-tag blue">Web3.py</span>
+              <span class="arch-tag blue">Ethers.js</span>
+              <span class="arch-tag blue">ERC-1155</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="flex justify-center" data-aos="fade-up" data-aos-delay="150">
+          <div class="arch-connector">
+            <div class="arch-connector-line"></div>
+            <div class="arch-connector-label">🗄️ Data Layer</div>
+            <div class="arch-connector-line"></div>
+          </div>
+        </div>
+
+        <!-- Layer 3: Data -->
+        <div class="arch-layer p-5 rounded-3xl bg-white/[0.02] border border-green-500/10" data-aos="fade-up" data-aos-delay="200">
+          <h4 class="text-xs font-bold text-green-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> Data & Cloud Infrastructure
+          </h4>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="arch-chip green"><span class="text-lg">🐘</span><div class="arch-chip-text">PostgreSQL + PostGIS<span>Geospatial DB</span></div></div>
+            <div class="arch-chip green"><span class="text-lg">☁️</span><div class="arch-chip-text">AWS (S3/RDS/EC2)<span>Cloud Infra</span></div></div>
+            <div class="arch-chip green"><span class="text-lg">🌐</span><div class="arch-chip-text">Earth Engine<span>Geospatial Analytics</span></div></div>
+            <div class="arch-chip green"><span class="text-lg">📡</span><div class="arch-chip-text">Sentinel Hub<span>Imagery API</span></div></div>
+          </div>
+        </div>
+
+        <!-- Data model entities -->
+        <div class="p-5 rounded-2xl bg-white/[0.015] border border-white/[0.04] mt-2" data-aos="fade-up" data-aos-delay="250">
+          <h4 class="text-xs font-bold text-white/30 uppercase tracking-wider mb-3">Core Data Model (PostGIS)</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="entity-badge">Farmers</span>
+            <span class="entity-badge">Land Parcels (GeoJSON)</span>
+            <span class="entity-badge">Satellite Verifications</span>
+            <span class="entity-badge">Stubble Collections</span>
+            <span class="entity-badge">Carbon Credits Ledger</span>
+            <span class="entity-badge">Processed Inventory</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- BLOCKCHAIN + LIVE TICKER                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="blockchain" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#0a0814] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="section-label indigo" data-aos="fade-up">
+          <span class="label-dot bg-indigo-500"></span> BLOCKCHAIN MRV
+        </div>
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          On-Chain <span class="bg-gradient-to-r from-indigo-300 to-purple-400 bg-clip-text text-transparent">Trust Layer</span>
+        </h2>
+        <p class="max-w-3xl mx-auto text-white/40 text-lg leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+          Every carbon credit is a <strong class="text-indigo-300">transparent, auditable token</strong> on Polygon. No double counting. Full government &amp; corporate trust. Each token contains parcel ID, CO₂ saved, collection reference, and verification timestamp.
+        </p>
+      </div>
+
+      <!-- Blockchain Visual -->
+      <div class="grid lg:grid-cols-5 gap-6 max-w-6xl mx-auto mb-16">
+        <!-- Block Chain Visual -->
+        <div class="lg:col-span-3" data-aos="fade-right">
+          <div class="blockchain-visual p-6 rounded-3xl bg-white/[0.02] border border-indigo-500/10 overflow-hidden">
+            <h4 class="text-sm font-bold text-indigo-400/70 mb-6 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+              Live Transaction Feed (Simulated)
+            </h4>
+            <div id="tx-feed" class="space-y-2 max-h-[340px] overflow-hidden">
+              <!-- JS populates -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Token Anatomy -->
+        <div class="lg:col-span-2" data-aos="fade-left">
+          <div class="p-6 rounded-3xl bg-gradient-to-br from-indigo-900/20 to-purple-900/10 border border-indigo-500/10">
+            <h4 class="text-sm font-bold text-indigo-300 mb-4">Carbon Credit Token (ERC-1155)</h4>
+            <div class="space-y-3 font-mono text-xs">
+              <div class="token-field"><span class="text-white/30">tokenId</span><span class="text-indigo-300">#8432</span></div>
+              <div class="token-field"><span class="text-white/30">parcelId</span><span class="text-cyan-300">"PB-LDH-2024-0847"</span></div>
+              <div class="token-field"><span class="text-white/30">co2Tonnes</span><span class="text-green-300">2.4</span></div>
+              <div class="token-field"><span class="text-white/30">pm25Kg</span><span class="text-blue-300">18.6</span></div>
+              <div class="token-field"><span class="text-white/30">creditType</span><span class="text-accent-300">"AVOIDANCE"</span></div>
+              <div class="token-field"><span class="text-white/30">verifyHash</span><span class="text-purple-300">"0x7f3a...c91d"</span></div>
+              <div class="token-field"><span class="text-white/30">timestamp</span><span class="text-white/50">1698422400</span></div>
+              <div class="token-field"><span class="text-white/30">network</span><span class="text-white/50">Polygon (Amoy)</span></div>
+            </div>
+            <div class="mt-5 flex gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-green-500/10 text-green-400 text-[10px] font-bold uppercase tracking-wider">✓ Verified</span>
+              <span class="px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 text-[10px] font-bold uppercase tracking-wider">Immutable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benefits Row -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="300">
+        <div class="text-center p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+          <div class="text-2xl mb-2">🔒</div>
+          <div class="text-xs font-semibold text-white/60">No Double Counting</div>
+        </div>
+        <div class="text-center p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+          <div class="text-2xl mb-2">📋</div>
+          <div class="text-xs font-semibold text-white/60">Full Audit Trail</div>
+        </div>
+        <div class="text-center p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+          <div class="text-2xl mb-2">🏛️</div>
+          <div class="text-xs font-semibold text-white/60">Gov & Corp Trust</div>
+        </div>
+        <div class="text-center p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+          <div class="text-2xl mb-2">⚡</div>
+          <div class="text-xs font-semibold text-white/60">Low Gas (Polygon)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CIRCULAR ECONOMY                            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="circular" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#051408] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20">
+        <div class="section-label green" data-aos="fade-up">
+          <span class="label-dot bg-emerald-500"></span> CIRCULAR ECONOMY
+        </div>
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          Waste → Value → <span class="bg-gradient-to-r from-emerald-300 to-primary-400 bg-clip-text text-transparent">Soil Carbon</span>
+        </h2>
+        <p class="max-w-3xl mx-auto text-white/40 text-lg" data-aos="fade-up" data-aos-delay="200">
+          The <strong class="text-emerald-300">Carbon Double-Dip</strong>: earn avoidance credits for NOT burning + sequestration credits for locking carbon in soil via biochar &amp; vermicompost.
+        </p>
+      </div>
+
+      <!-- Circular Flow Ring -->
+      <div class="circular-ring max-w-4xl mx-auto mb-16" data-aos="zoom-in" data-aos-delay="300">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="circular-step group">
+            <div class="circular-step-inner p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] text-center hover:border-emerald-500/30 transition-all">
+              <div class="text-4xl mb-3 group-hover:scale-125 transition-transform">🌾</div>
+              <h4 class="font-bold text-white text-sm mb-1">Crop Residue</h4>
+              <p class="text-white/30 text-[11px]">Collected via logistics network</p>
+            </div>
+            <div class="circular-arrow hidden md:block">→</div>
+          </div>
+          <div class="circular-step group">
+            <div class="circular-step-inner p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] text-center hover:border-emerald-500/30 transition-all">
+              <div class="text-4xl mb-3 group-hover:scale-125 transition-transform">⚙️</div>
+              <h4 class="font-bold text-white text-sm mb-1">Processing</h4>
+              <p class="text-white/30 text-[11px]">Pusa Decomposer + shredding</p>
+            </div>
+            <div class="circular-arrow hidden md:block">→</div>
+          </div>
+          <div class="circular-step group">
+            <div class="circular-step-inner p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] text-center hover:border-emerald-500/30 transition-all">
+              <div class="text-4xl mb-3 group-hover:scale-125 transition-transform">🧪</div>
+              <h4 class="font-bold text-white text-sm mb-1">Bio Products</h4>
+              <p class="text-white/30 text-[11px]">Vermicompost & biochar</p>
+            </div>
+            <div class="circular-arrow hidden md:block">→</div>
+          </div>
+          <div class="circular-step group">
+            <div class="circular-step-inner p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] text-center hover:border-emerald-500/30 transition-all">
+              <div class="text-4xl mb-3 group-hover:scale-125 transition-transform">🌍</div>
+              <h4 class="font-bold text-white text-sm mb-1">Soil Carbon Lock</h4>
+              <p class="text-white/30 text-[11px]">Sequestration credits minted</p>
+            </div>
+            <div class="circular-arrow-back hidden md:block">↩</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Double Credit Cards -->
+      <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div class="p-6 rounded-3xl border border-green-500/10 bg-gradient-to-br from-green-500/[0.04] to-transparent" data-aos="fade-right" data-aos-delay="400">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-green-500/10 flex items-center justify-center text-lg">🛡️</div>
+            <h4 class="font-bold text-green-300 font-display">Avoidance Credits</h4>
+          </div>
+          <p class="text-white/35 text-sm leading-relaxed">Earned when stubble burning is prevented. CO₂, PM₂.₅, and methane emissions avoided. Verified via satellite AI.</p>
+        </div>
+        <div class="p-6 rounded-3xl border border-emerald-500/10 bg-gradient-to-br from-emerald-500/[0.04] to-transparent" data-aos="fade-left" data-aos-delay="400">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center text-lg">🔒</div>
+            <h4 class="font-bold text-emerald-300 font-display">Sequestration Credits</h4>
+          </div>
+          <p class="text-white/35 text-sm leading-relaxed">Earned when compost/biochar locks carbon into soil. Long-term carbon removal measured via soil testing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- GOVERNMENT DASHBOARD PREVIEW               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="dashboard" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#080518] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="section-label indigo" data-aos="fade-up">
+          <span class="label-dot bg-indigo-500"></span> DASHBOARD
+        </div>
+        <h2 class="text-4xl md:text-6xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          Government <span class="bg-gradient-to-r from-indigo-300 to-purple-400 bg-clip-text text-transparent">Command Center</span>
+        </h2>
+        <p class="max-w-2xl mx-auto text-white/40 text-lg" data-aos="fade-up" data-aos-delay="200">
+          Real-time CCTS &amp; NCAP intelligence for Ministry of Agriculture, Pollution Control Boards &amp; Climate Regulators.
+        </p>
+      </div>
+
+      <!-- Dashboard Mockup -->
+      <div class="dash-window max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/[0.06] shadow-2xl shadow-indigo-500/5" data-aos="zoom-in-up" data-aos-delay="300">
+        <div class="dash-titlebar flex items-center justify-between px-5 py-3 bg-white/[0.03] border-b border-white/[0.05]">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+            <span class="ml-3 text-xs text-white/20 font-mono">agri-carbon-nexus.gov.in/dashboard</span>
+          </div>
+          <div class="hidden md:flex items-center gap-3 text-xs text-white/20">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>Live</span>
+            <span>•</span><span>Updated 2 min ago</span>
+          </div>
+        </div>
+
+        <div class="dash-body p-6 md:p-10 bg-[#0a0d12]">
+          <!-- Metrics Row -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="dash-metric p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+              <div class="text-[10px] text-white/25 uppercase tracking-wider mb-1">CO₂ Prevented</div>
+              <div class="text-2xl font-black text-green-400 font-mono"><span class="counter-up" data-target="12847">0</span></div>
+              <div class="text-[10px] text-green-400/40">tonnes this season</div>
+            </div>
+            <div class="dash-metric p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+              <div class="text-[10px] text-white/25 uppercase tracking-wider mb-1">Farmers Onboarded</div>
+              <div class="text-2xl font-black text-blue-400 font-mono"><span class="counter-up" data-target="24531">0</span></div>
+              <div class="text-[10px] text-blue-400/40">across 3 states</div>
+            </div>
+            <div class="dash-metric p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+              <div class="text-[10px] text-white/25 uppercase tracking-wider mb-1">Credits Minted</div>
+              <div class="text-2xl font-black text-purple-400 font-mono"><span class="counter-up" data-target="8432">0</span></div>
+              <div class="text-[10px] text-purple-400/40">on Polygon</div>
+            </div>
+            <div class="dash-metric p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
+              <div class="text-[10px] text-white/25 uppercase tracking-wider mb-1">AQI Improvement</div>
+              <div class="text-2xl font-black text-accent-400 font-mono"><span class="counter-up" data-target="23">0</span>%</div>
+              <div class="text-[10px] text-accent-400/40">vs last year</div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="p-5 rounded-2xl bg-white/[0.015] border border-white/[0.03]">
+              <div class="text-xs text-white/30 mb-4 font-medium">Burning Events vs Intercepted Residue</div>
+              <div class="h-[200px]"><canvas id="chart-burning"></canvas></div>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/[0.015] border border-white/[0.03]">
+              <div class="text-xs text-white/30 mb-4 font-medium">Carbon Credits by District</div>
+              <div class="h-[200px]"><canvas id="chart-credits"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- REVENUE MODEL                               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="revenue" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#140f05] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20">
+        <div class="section-label amber" data-aos="fade-up">
+          <span class="label-dot bg-accent-500"></span> REVENUE MODEL
+        </div>
+        <h2 class="text-4xl md:text-6xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          4 Revenue <span class="bg-gradient-to-r from-accent-300 to-orange-400 bg-clip-text text-transparent">Streams</span>
+        </h2>
+        <p class="max-w-2xl mx-auto text-white/40 text-lg" data-aos="fade-up" data-aos-delay="200">
+          Financial sustainability beyond pilot. Multiple channels for long-term viability and scale.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
+        <div class="revenue-card tilt-card group" data-aos="fade-up" data-aos-delay="100">
+          <div class="tilt-card-inner p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] h-full">
+            <div class="card-glow amber"></div>
+            <div class="relative z-10 flex flex-col h-full">
+              <div class="w-12 h-12 rounded-2xl bg-accent-500/10 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">💳</div>
+              <h4 class="font-bold text-accent-300 font-display mb-2">Carbon Credit Sales</h4>
+              <p class="text-white/35 text-sm flex-1 mb-3">Steel, cement, power plants purchase credits for CCTS compliance.</p>
+              <div class="text-accent-400/40 text-[10px] uppercase tracking-wider font-bold border-t border-white/[0.04] pt-3">Primary Revenue</div>
+            </div>
+          </div>
+        </div>
+        <div class="revenue-card tilt-card group" data-aos="fade-up" data-aos-delay="200">
+          <div class="tilt-card-inner p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] h-full">
+            <div class="card-glow green"></div>
+            <div class="relative z-10 flex flex-col h-full">
+              <div class="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">🛒</div>
+              <h4 class="font-bold text-green-300 font-display mb-2">Product Sales</h4>
+              <p class="text-white/35 text-sm flex-1 mb-3">High-margin vermicompost &amp; biochar via B2B/B2C marketplace.</p>
+              <div class="text-green-400/40 text-[10px] uppercase tracking-wider font-bold border-t border-white/[0.04] pt-3">High Margin</div>
+            </div>
+          </div>
+        </div>
+        <div class="revenue-card tilt-card group" data-aos="fade-up" data-aos-delay="300">
+          <div class="tilt-card-inner p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] h-full">
+            <div class="card-glow blue"></div>
+            <div class="relative z-10 flex flex-col h-full">
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">🏛️</div>
+              <h4 class="font-bold text-blue-300 font-display mb-2">Government Grants</h4>
+              <p class="text-white/35 text-sm flex-1 mb-3">State/Central funding for NCAP AQI reduction &amp; residue management.</p>
+              <div class="text-blue-400/40 text-[10px] uppercase tracking-wider font-bold border-t border-white/[0.04] pt-3">Mission-Aligned</div>
+            </div>
+          </div>
+        </div>
+        <div class="revenue-card tilt-card group" data-aos="fade-up" data-aos-delay="400">
+          <div class="tilt-card-inner p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] h-full">
+            <div class="card-glow purple"></div>
+            <div class="relative z-10 flex flex-col h-full">
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">📊</div>
+              <h4 class="font-bold text-purple-300 font-display mb-2">Data-as-a-Service</h4>
+              <p class="text-white/35 text-sm flex-1 mb-3">Soil &amp; crop intelligence for agri-tech, insurers, and researchers.</p>
+              <div class="text-purple-400/40 text-[10px] uppercase tracking-wider font-bold border-t border-white/[0.04] pt-3">Recurring</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TECH STACK                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="tech" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#0a0a14] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20">
+        <div class="section-label pink" data-aos="fade-up">
+          <span class="label-dot bg-pink-500"></span> TECHNOLOGY
+        </div>
+        <h2 class="text-4xl md:text-6xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          Tech <span class="bg-gradient-to-r from-pink-300 to-purple-400 bg-clip-text text-transparent">Stack</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <!-- Frontend -->
+        <div class="tech-card p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-blue-500/20 transition-all" data-aos="fade-up" data-aos-delay="100">
+          <h4 class="tech-card-header text-blue-400 mb-5">Frontend</h4>
+          <div class="space-y-3">
+            <div class="tech-row"><div class="tech-icon bg-blue-500/10">⚛️</div><div><div class="tech-name">Next.js + Tailwind</div><div class="tech-sub">Govt/Admin Portal + Charts</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-blue-500/10">📱</div><div><div class="tech-name">Flutter</div><div class="tech-sub">Farmer App (Offline-first)</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-blue-500/10">📊</div><div><div class="tech-name">Recharts / Chart.js</div><div class="tech-sub">Data Visualization</div></div></div>
+          </div>
+        </div>
+        <!-- Backend -->
+        <div class="tech-card p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-green-500/20 transition-all" data-aos="fade-up" data-aos-delay="200">
+          <h4 class="tech-card-header text-green-400 mb-5">Backend</h4>
+          <div class="space-y-3">
+            <div class="tech-row"><div class="tech-icon bg-green-500/10">⚡</div><div><div class="tech-name">FastAPI (Python)</div><div class="tech-sub">Async API Gateway</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-green-500/10">🐘</div><div><div class="tech-name">PostgreSQL + PostGIS</div><div class="tech-sub">Geospatial Database</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-green-500/10">📞</div><div><div class="tech-name">USSD + IVR Gateway</div><div class="tech-sub">Feature Phone Interface</div></div></div>
+          </div>
+        </div>
+        <!-- AI/ML -->
+        <div class="tech-card p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-purple-500/20 transition-all" data-aos="fade-up" data-aos-delay="300">
+          <h4 class="tech-card-header text-purple-400 mb-5">AI / ML</h4>
+          <div class="space-y-3">
+            <div class="tech-row"><div class="tech-icon bg-purple-500/10">🧠</div><div><div class="tech-name">PyTorch / TensorFlow</div><div class="tech-sub">CNN Classification</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-purple-500/10">🛰️</div><div><div class="tech-name">Sentinel Hub API</div><div class="tech-sub">Multispectral Imagery</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-purple-500/10">🌐</div><div><div class="tech-name">Google Earth Engine</div><div class="tech-sub">Geospatial Analytics</div></div></div>
+          </div>
+        </div>
+        <!-- Blockchain -->
+        <div class="tech-card p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-orange-500/20 transition-all" data-aos="fade-up" data-aos-delay="400">
+          <h4 class="tech-card-header text-orange-400 mb-5">Blockchain</h4>
+          <div class="space-y-3">
+            <div class="tech-row"><div class="tech-icon bg-orange-500/10">🔗</div><div><div class="tech-name">Polygon (Amoy Testnet)</div><div class="tech-sub">Low-fee L2 Network</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-orange-500/10">📝</div><div><div class="tech-name">Solidity</div><div class="tech-sub">Smart Contracts (ERC-1155)</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-orange-500/10">🔌</div><div><div class="tech-name">Web3.py / Ethers.js</div><div class="tech-sub">Blockchain Integration</div></div></div>
+          </div>
+        </div>
+        <!-- Cloud -->
+        <div class="tech-card p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-cyan-500/20 transition-all" data-aos="fade-up" data-aos-delay="500">
+          <h4 class="tech-card-header text-cyan-400 mb-5">Cloud</h4>
+          <div class="space-y-3">
+            <div class="tech-row"><div class="tech-icon bg-cyan-500/10">☁️</div><div><div class="tech-name">AWS S3</div><div class="tech-sub">Satellite Imagery Storage</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-cyan-500/10">🗄️</div><div><div class="tech-name">AWS RDS</div><div class="tech-sub">Managed PostgreSQL / PostGIS</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-cyan-500/10">🖥️</div><div><div class="tech-name">AWS EC2</div><div class="tech-sub">FastAPI + AI Inference</div></div></div>
+          </div>
+        </div>
+        <!-- IoT -->
+        <div class="tech-card p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-rose-500/20 transition-all" data-aos="fade-up" data-aos-delay="600">
+          <h4 class="tech-card-header text-rose-400 mb-5">IoT & Logistics</h4>
+          <div class="space-y-3">
+            <div class="tech-row"><div class="tech-icon bg-rose-500/10">⚖️</div><div><div class="tech-name">IoT Weighbridge</div><div class="tech-sub">Portable Biomass Logging</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-rose-500/10">🗺️</div><div><div class="tech-name">Route Optimization</div><div class="tech-sub">Farm Cluster Routing</div></div></div>
+            <div class="tech-row"><div class="tech-icon bg-rose-500/10">📡</div><div><div class="tech-name">GPS + Telemetry</div><div class="tech-sub">Fleet Tracking</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- IMPACT                                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="impact" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#051a0e] to-[#050a08]"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] rounded-full bg-primary-500/[0.02] blur-[250px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-20">
+        <div class="section-label green" data-aos="fade-up">
+          <span class="label-dot bg-primary-500"></span> PROJECTED IMPACT
+        </div>
+        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          Measurable <span class="bg-gradient-to-r from-primary-300 to-accent-400 bg-clip-text text-transparent">Impact</span>
+        </h2>
+        <p class="max-w-2xl mx-auto text-white/40 text-lg" data-aos="fade-up" data-aos-delay="200">
+          From 1 pilot district to the entire Indo-Gangetic belt. All metrics auditable on-chain.
+        </p>
+      </div>
+
+      <!-- Impact Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 max-w-5xl mx-auto mb-16">
+        <div class="impact-card text-center p-8 rounded-3xl bg-white/[0.02] border border-white/[0.05]" data-aos="zoom-in" data-aos-delay="100">
+          <div class="text-4xl md:text-5xl font-black text-primary-400 font-display mb-2"><span class="counter-up" data-target="500">0</span>K+</div>
+          <div class="text-sm text-white/30">Farmers Targeted</div>
+          <div class="mt-3 w-full h-1 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-primary-500/40 rounded-full" style="width:70%"></div></div>
+        </div>
+        <div class="impact-card text-center p-8 rounded-3xl bg-white/[0.02] border border-white/[0.05]" data-aos="zoom-in" data-aos-delay="200">
+          <div class="text-4xl md:text-5xl font-black text-accent-400 font-display mb-2"><span class="counter-up" data-target="2">0</span>M+</div>
+          <div class="text-sm text-white/30">Tonnes CO₂ Avoidable</div>
+          <div class="mt-3 w-full h-1 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-accent-500/40 rounded-full" style="width:55%"></div></div>
+        </div>
+        <div class="impact-card text-center p-8 rounded-3xl bg-white/[0.02] border border-white/[0.05]" data-aos="zoom-in" data-aos-delay="300">
+          <div class="text-4xl md:text-5xl font-black text-blue-400 font-display mb-2">₹<span class="counter-up" data-target="50">0</span>Cr</div>
+          <div class="text-sm text-white/30">Farmer Revenue Potential</div>
+          <div class="mt-3 w-full h-1 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-blue-500/40 rounded-full" style="width:65%"></div></div>
+        </div>
+        <div class="impact-card text-center p-8 rounded-3xl bg-white/[0.02] border border-white/[0.05]" data-aos="zoom-in" data-aos-delay="400">
+          <div class="text-4xl md:text-5xl font-black text-green-400 font-display mb-2"><span class="counter-up" data-target="30">0</span>%</div>
+          <div class="text-sm text-white/30">AQI Improvement Target</div>
+          <div class="mt-3 w-full h-1 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-green-500/40 rounded-full" style="width:80%"></div></div>
+        </div>
+      </div>
+
+      <!-- Policy Alignment -->
+      <div class="max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="500">
+        <h3 class="text-center text-sm font-bold text-white/20 uppercase tracking-wider mb-6">Aligned with National Missions</h3>
+        <div class="flex flex-wrap justify-center gap-3">
+          <span class="policy-badge from-primary-500/10 text-primary-300 border-primary-500/15">PM-PRANAM</span>
+          <span class="policy-badge from-blue-500/10 text-blue-300 border-blue-500/15">NCAP</span>
+          <span class="policy-badge from-accent-500/10 text-accent-300 border-accent-500/15">Net Zero 2070</span>
+          <span class="policy-badge from-purple-500/10 text-purple-300 border-purple-500/15">CCTS</span>
+          <span class="policy-badge from-cyan-500/10 text-cyan-300 border-cyan-500/15">Digital Public Infra</span>
+        </div>
+      </div>
+
+      <!-- Why it Wins -->
+      <div class="mt-24 max-w-5xl mx-auto">
+        <h3 class="text-center text-2xl md:text-3xl font-black font-display mb-10" data-aos="fade-up">Why This <span class="bg-gradient-to-r from-accent-300 to-primary-400 bg-clip-text text-transparent">Wins</span></h3>
+        <div class="grid md:grid-cols-2 gap-3">
+          <div class="win-card flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-primary-500/15 transition-all" data-aos="fade-right" data-aos-delay="100">
+            <div class="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center text-lg shrink-0">✅</div>
+            <div><div class="font-semibold text-white/80 mb-0.5">Solves a Real National Crisis</div><div class="text-white/30 text-sm">Stubble burning affects 600M+ people every year</div></div>
+          </div>
+          <div class="win-card flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-primary-500/15 transition-all" data-aos="fade-left" data-aos-delay="150">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-lg shrink-0">✅</div>
+            <div><div class="font-semibold text-white/80 mb-0.5">AI + Blockchain + Logistics + Policy</div><div class="text-white/30 text-sm">Rare multi-disciplinary tech convergence</div></div>
+          </div>
+          <div class="win-card flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-primary-500/15 transition-all" data-aos="fade-right" data-aos-delay="200">
+            <div class="w-10 h-10 rounded-xl bg-accent-500/10 flex items-center justify-center text-lg shrink-0">✅</div>
+            <div><div class="font-semibold text-white/80 mb-0.5">Works Without Smartphones or Internet</div><div class="text-white/30 text-sm">USSD, IVR, kiosks — true inclusive design</div></div>
+          </div>
+          <div class="win-card flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-primary-500/15 transition-all" data-aos="fade-left" data-aos-delay="250">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-lg shrink-0">✅</div>
+            <div><div class="font-semibold text-white/80 mb-0.5">Double Carbon Credits (Avoidance + Sequestration)</div><div class="text-white/30 text-sm">Circular economy with dual revenue</div></div>
+          </div>
+          <div class="win-card flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-primary-500/15 transition-all" data-aos="fade-right" data-aos-delay="300">
+            <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-lg shrink-0">✅</div>
+            <div><div class="font-semibold text-white/80 mb-0.5">4 Revenue Streams</div><div class="text-white/30 text-sm">Self-sustaining beyond grants</div></div>
+          </div>
+          <div class="win-card flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-primary-500/15 transition-all" data-aos="fade-left" data-aos-delay="350">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-lg shrink-0">✅</div>
+            <div><div class="font-semibold text-white/80 mb-0.5">Scalable: 1 District → Indo-Gangetic Belt</div><div class="text-white/30 text-sm">Punjab → Haryana → UP → National → Global</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FAQ SECTION                                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="faq" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#0a0818] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="section-label cyan" data-aos="fade-up">
+          <span class="label-dot bg-cyan-500"></span> FAQ
+        </div>
+        <h2 class="text-4xl md:text-6xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          Frequently <span class="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">Asked</span>
+        </h2>
+      </div>
+
+      <div class="space-y-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="faq-item rounded-2xl bg-white/[0.02] border border-white/[0.05] overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between p-5 text-left">
+            <span class="font-semibold text-white/80 pr-4">How does the AI verify that stubble wasn't burned?</span>
+            <span class="faq-icon text-primary-400 text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="px-5 pb-5 text-white/40 text-sm leading-relaxed">
+              Our CNN model analyzes Sentinel-2 multispectral satellite imagery using NDVI (vegetation index), NBR (burn ratio), and SWIR (moisture) bands. It classifies every registered parcel as <span class="text-red-400">Burned</span>, <span class="text-yellow-400">Cleared</span>, or <span class="text-green-400">Mulched</span> with 94%+ accuracy. No physical inspectors needed — zero corruption, full transparency.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white/[0.02] border border-white/[0.05] overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between p-5 text-left">
+            <span class="font-semibold text-white/80 pr-4">How do farmers without smartphones participate?</span>
+            <span class="faq-icon text-primary-400 text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="px-5 pb-5 text-white/40 text-sm leading-relaxed">
+              We built three access channels: <strong class="text-purple-300">USSD menus</strong> (dial *123#) for any phone, <strong class="text-purple-300">IVR voice calls</strong> in Hindi/Punjabi/Haryanvi, and <strong class="text-purple-300">village kiosks</strong> at panchayat offices and CSCs with operator-assisted onboarding. 80% of Indian farmers use feature phones — we designed for them first.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white/[0.02] border border-white/[0.05] overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between p-5 text-left">
+            <span class="font-semibold text-white/80 pr-4">What are "double" carbon credits?</span>
+            <span class="faq-icon text-primary-400 text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="px-5 pb-5 text-white/40 text-sm leading-relaxed">
+              We earn <strong class="text-green-300">avoidance credits</strong> for preventing stubble burning (CO₂, PM₂.₅, CH₄ avoided) AND <strong class="text-emerald-300">sequestration credits</strong> when the collected residue is converted to biochar/vermicompost and applied to soil, locking carbon in for decades. Two revenue streams from one intervention.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white/[0.02] border border-white/[0.05] overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between p-5 text-left">
+            <span class="font-semibold text-white/80 pr-4">Why blockchain? Isn't it overkill?</span>
+            <span class="faq-icon text-primary-400 text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="px-5 pb-5 text-white/40 text-sm leading-relaxed">
+              Carbon credits need <strong class="text-indigo-300">trust</strong>. Using Polygon L2 (low gas fees), each credit is an ERC-1155 token with embedded parcel ID, CO₂ saved, and verification hash. This prevents double-counting, provides full audit trail for regulators (CCTS compliance), and lets corporations verify their offsets independently. Blockchain is the trust layer, not the product.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white/[0.02] border border-white/[0.05] overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between p-5 text-left">
+            <span class="font-semibold text-white/80 pr-4">How much can a farmer earn per season?</span>
+            <span class="faq-icon text-primary-400 text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="px-5 pb-5 text-white/40 text-sm leading-relaxed">
+              A farmer with 4 acres producing ~25 quintals of stubble receives <strong class="text-accent-300">₹3,750–5,000 cash</strong> (₹150–200/quintal) via UPI/DBT immediately. When their carbon credits sell on the marketplace, they also receive a <strong class="text-accent-300">carbon dividend share</strong>. This turns crop waste from a cost center into a revenue stream.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white/[0.02] border border-white/[0.05] overflow-hidden">
+          <button class="faq-q w-full flex items-center justify-between p-5 text-left">
+            <span class="font-semibold text-white/80 pr-4">What is the "Uber-for-Stubble" model?</span>
+            <span class="faq-icon text-primary-400 text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="px-5 pb-5 text-white/40 text-sm leading-relaxed">
+              Our logistics engine clusters nearby farms for collection efficiency and dispatches local tractor/truck owners (gig-economy style). Portable IoT weighbridges log biomass at source. We optimize routes using farm-clustering algorithms to minimize transport costs. Farmers don't need to do anything — just request pickup via phone.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TEAM / CREDITS                              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="team" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#0d0a18] to-[#050a08]"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="section-label purple" data-aos="fade-up">
+          <span class="label-dot bg-purple-500"></span> THE TEAM
+        </div>
+        <h2 class="text-4xl md:text-6xl font-black font-display mb-6" data-aos="fade-up" data-aos-delay="100">
+          Built <span class="bg-gradient-to-r from-purple-300 to-pink-400 bg-clip-text text-transparent">By</span>
+        </h2>
+        <p class="max-w-2xl mx-auto text-white/40 text-lg" data-aos="fade-up" data-aos-delay="200">
+          A multidisciplinary team passionate about climate tech, rural development, and decentralized systems.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-card text-center p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-purple-500/20 transition-all group">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 mx-auto mb-4 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">🧑‍💻</div>
+          <h4 class="font-bold text-white font-display mb-1">AI/ML Lead</h4>
+          <p class="text-xs text-purple-400/60 mb-2">Satellite Classification</p>
+          <p class="text-white/25 text-[11px]">CNN architecture, Sentinel-2 pipeline, IPCC emission models</p>
+        </div>
+        <div class="team-card text-center p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-blue-500/20 transition-all group">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500/20 to-cyan-500/20 mx-auto mb-4 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">⛓️</div>
+          <h4 class="font-bold text-white font-display mb-1">Blockchain Lead</h4>
+          <p class="text-xs text-blue-400/60 mb-2">Smart Contracts & MRV</p>
+          <p class="text-white/25 text-[11px]">Solidity, Polygon, ERC-1155, Web3 integration</p>
+        </div>
+        <div class="team-card text-center p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-green-500/20 transition-all group">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-green-500/20 to-emerald-500/20 mx-auto mb-4 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">📱</div>
+          <h4 class="font-bold text-white font-display mb-1">Full-Stack Lead</h4>
+          <p class="text-xs text-green-400/60 mb-2">Platform & Access</p>
+          <p class="text-white/25 text-[11px]">FastAPI, Flutter, USSD/IVR gateway, PostGIS</p>
+        </div>
+        <div class="team-card text-center p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:border-accent-500/20 transition-all group">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-accent-500/20 to-orange-500/20 mx-auto mb-4 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">🌾</div>
+          <h4 class="font-bold text-white font-display mb-1">Domain Lead</h4>
+          <p class="text-xs text-accent-400/60 mb-2">Agriculture & Policy</p>
+          <p class="text-white/25 text-[11px]">CCTS compliance, PM-PRANAM, farmer outreach</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-divider wave-green"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- VISION / CTA                                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="contact" class="relative py-28 md:py-36 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050a08] via-[#071a0f] to-[#050a08]"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[600px] rounded-full bg-primary-500/[0.04] blur-[250px]"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+      <div data-aos="zoom-in">
+        <div class="text-8xl mb-8 animate-float">🌾</div>
+        <blockquote class="text-2xl md:text-4xl lg:text-5xl font-black font-display leading-tight mb-8">
+          <span class="text-white/80">"Turns farmers into </span>
+          <span class="bg-gradient-to-r from-primary-300 via-accent-400 to-primary-400 bg-clip-text text-transparent">climate partners</span>
+          <span class="text-white/80"> by converting crop waste into </span>
+          <span class="bg-gradient-to-r from-accent-300 to-primary-400 bg-clip-text text-transparent">carbon credits</span>
+          <span class="text-white/80">, </span>
+          <span class="bg-gradient-to-r from-blue-300 to-cyan-400 bg-clip-text text-transparent">clean air</span>
+          <span class="text-white/80">, and </span>
+          <span class="bg-gradient-to-r from-green-300 to-primary-400 bg-clip-text text-transparent">soil wealth</span>
+          <span class="text-white/80">."</span>
+        </blockquote>
+        <p class="text-white/30 text-lg mb-12">Using AI, Blockchain &amp; Inclusive Rural Technology</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4" data-aos="fade-up" data-aos-delay="300">
+        <a href="#hero" class="magnetic-btn group px-8 py-4 rounded-2xl bg-gradient-to-r from-primary-500 to-primary-600 text-white font-bold text-lg shadow-2xl shadow-primary-500/20 hover:shadow-primary-500/40 transition-all">
+          <span class="relative z-10">Back to Top ↑</span>
+        </a>
+        <a href="https://github.com" target="_blank" class="magnetic-btn px-8 py-4 rounded-2xl border border-white/10 text-white/60 font-bold text-lg hover:bg-white/[0.04] hover:border-white/20 transition-all">
+          View on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="relative py-12 border-t border-white/[0.04]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-white/20">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🌾</span>
+          <span class="font-bold font-display text-white/40">Agri-Carbon Nexus</span>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+          <span>Built for India's Climate Future</span>
+          <span>•</span>
+          <span>AI + Blockchain + Logistics</span>
+          <span>•</span>
+          <span>2024–2026</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
